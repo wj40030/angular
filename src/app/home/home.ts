@@ -1,9 +1,12 @@
-import { Component } from '@angular/core';
+import {Component, inject} from '@angular/core';
 import {RouterOutlet} from '@angular/router';
+import {HousingLocation} from '../housing-location/housing-location';
+import {HousingLocationInfo} from '../housinglocation';
+import {Housing} from '../housing';
 
 @Component({
   selector: 'app-home',
-  imports: [],
+  imports: [HousingLocation],
   template: `
     <section>
       <form>
@@ -11,9 +14,18 @@ import {RouterOutlet} from '@angular/router';
         <button class="primary" type="button">Search</button>
       </form>
     </section>
+    <section class="results">
+      @for(housingLocation of housingLocationList; track $index) {
+        <app-housing-location [housingLocation]="housingLocation"></app-housing-location>
+      }
+    </section>
   `,
   styleUrl: './home.css',
 })
 export class Home {
-
+  housingLocationList: HousingLocationInfo[] = [];
+  housingService: Housing = inject(Housing);
+  constructor() {
+    this.housingLocationList = this.housingService.getAllHousingLocations();
+  }
 }
